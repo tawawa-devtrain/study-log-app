@@ -7,7 +7,7 @@
 ## 環境
 
 - java : openjdk version "21.0.13.1"
-- node : v7.0.1
+- node : v24
 
 ## 起動方法
 
