@@ -24,6 +24,13 @@
         cd backend
         ./gradlew bootRun
 
+
+　　　　health check 用のapiは、/api/health として実装されている
+        
+        以下のコマンドで確認
+
+        curl http://localhost:8080/api/health
+
 ## テスト実行方法
 CI と同一のコマンドを記す
 
@@ -32,12 +39,6 @@ CI と同一のコマンドを記す
         cd backend
 
         ./gradlew test --no-daemon
-
-    health check 用のapiは、/api/health として実装されている
-
-    以下のコマンドで確認
-
-        curl http://localhost:8080/api/health
 
 - frontend テスト
 
