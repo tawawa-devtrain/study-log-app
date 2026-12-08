@@ -7,7 +7,7 @@
 ## 環境
 
 - java : openjdk version "21.0.13.1"
-- node : v26.14.0
+- node : v7.0.1
 
 ## 起動方法
 
@@ -29,14 +29,26 @@ CI と同一のコマンドを記す
 
 - backend テスト
 
+        cd backend
+
         ./gradlew test --no-daemon
 
+    health check 用のapiは、/api/health として実装されている
+
+    以下のコマンドで確認
+
+        curl http://localhost:8080/api/health
+
 - frontend テスト
+
+        cd frontend 
 
         npm ci
         npm run lint
         npm test
         npm run build
+
+
 
 ## ブランチ命名規則
 
@@ -68,6 +80,11 @@ CI と同一のコマンドを記す
 
     1. github 上のpull requests タブへ移動
     2. new pull requests ボタンから新規作成
-    3. マージしたいブランチと、マージ元のブランチを指定
+    3. base: main / compare: 作業ブランチを指定
     4. pull requests として作成
 
+PR 作成時の規約
+
+- 本文に close #番号 を書いて Issue と紐づけること
+- 本文の項目（関連 Issue / 変更内容 / 確認したこと）を明記すること
+- main へのマージには CI の成功と佐藤(PM)の承認が必要で、承認後は作成者がマージすること
